@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "Li6pPDhqbdzFz3h7G",
-    "buildId": "0kLO6ACcb9U3BRjSe",
-    "buildNumber": "0.0.12",
-    "readAt": "2026-10-05T15:44:59.402Z"
+    "buildId": "YQTaiz6We8yDsZBQB",
+    "buildNumber": "0.0.26",
+    "readAt": "2026-11-29T10:15:35.434Z"
   },
   "title": "Workplace Program Detector",
   "description": "A company domain in, the people programs that company publishes out.",
@@ -16,6 +16,14 @@
       "editor": "textfield",
       "description": "Bare domain, for example hubspot.com. Protocol and path are stripped.",
       "prefill": "hubspot.com"
+    },
+    "domains": {
+      "title": "Domains (batch)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row.",
+      "default": [],
+      "prefill": []
     },
     "programs": {
       "title": "Programs To Report",
@@ -92,21 +100,19 @@
       "default": "false",
       "prefill": "false"
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "hidden"
-    },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
       "type": "number",
       "editor": "number",
       "minimum": 0,
       "description": "Optional. The run stops before any charge that would take this run past this amount, and saves every row already paid for. Leave empty to rely only on the maximum cost per run set in Apify, which the run also honors."
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   },
-  "required": [
-    "domain"
-  ]
+  "required": []
 }

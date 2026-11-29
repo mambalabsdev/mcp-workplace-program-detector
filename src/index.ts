@@ -222,7 +222,8 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
-    domain: z.string().describe("Bare domain, for example hubspot.com. Protocol and path are stripped."),
+      domains: z.array(z.string()).optional().describe("A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row."),
+    domain: z.string().optional().describe("Bare domain, for example hubspot.com. Protocol and path are stripped."),
     ats_slug: z.string().optional().describe("Skip ATS discovery and read this Greenhouse, Lever or Ashby board slug directly."),
     programs: z.array(z.enum(["erg", "dei", "wellbeing", "learning", "parental", "volunteering"])).optional().describe("Report only these program families. Omit for all six. A family you do not select reports null on its boolean, its evidence URL and its evidence phrase, never false, and is not counted in program_count. A selected family that is genuinely absent still reports false. Narrowing does not make a run cheaper: the corpus is the same either way, only the matching is narrowed."),
     scan_job_postings: z.boolean().optional().describe("Reads the company's live job bodies from its ATS. This path finds benefits language that marketing pages omit. Default: true."),

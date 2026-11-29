@@ -38,7 +38,8 @@ A company domain in, the people programs that company publishes out: employee re
 
 | Input | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `domain` | string | yes | Bare domain, for example hubspot.com. Protocol and path are stripped. |
+| `domain` | string | no | Bare domain, for example hubspot.com. Protocol and path are stripped. |
+| `domains` | array | no | A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row. |
 | `ats_slug` | string | no | Skip ATS discovery and read this Greenhouse, Lever or Ashby board slug directly. |
 | `programs` | array | no | Report only these families: `erg`, `dei`, `wellbeing`, `learning`, `parental`, `volunteering`. Omit for all six. A family you do not select reports `null`, never `false`, and is not counted in `program_count`. |
 | `scan_job_postings` | boolean | no | Reads the company's live job bodies from its ATS. This path finds benefits language that marketing pages omit. |
