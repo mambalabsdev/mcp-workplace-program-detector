@@ -1,0 +1,46 @@
+{
+  "name": "mamba-workplace-program-detector",
+  "displayName": "Workplace Program Detector",
+  "version": "1.3.2",
+  "description": "MCP server for the Mamba Labs Workplace Program Detector actor on Apify. Detects which people programs a company publishes: employee resource groups, DEI, wellbeing, learning, parental leave and volunteering.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/workplace-program-detector",
+  "repository": "https://github.com/mambalabsdev/mcp-workplace-program-detector",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "employee-benefits",
+    "dei",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/workplace-program-detector",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-workplace-program-detector/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-workplace-program-detector": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-workplace-program-detector@1.3.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
