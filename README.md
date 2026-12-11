@@ -6,6 +6,8 @@
 
 MCP server for the Mamba Labs [Workplace Program Detector](https://apify.com/mambalabs/workplace-program-detector) actor on Apify.
 
+![Workplace Program Detector output sample](docs/screenshots/workplace-program-detector.png)
+
 A company domain in, the people programs that company publishes out: employee resource groups, DEI, wellbeing and mental health, learning and tuition support, parental and caregiver leave, and volunteering.
 
 ## Install
